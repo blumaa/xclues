@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { XText } from "../atoms";
+import { ArchivePrompt } from "../molecules/ArchivePrompt";
 import { useAppStore } from "../../store/appStore";
 import type { Genre } from "../../config/seoConfig";
 import "./Footer.css";
@@ -19,11 +20,7 @@ export function Footer() {
           &copy; {currentYear} xClues
         </XText>
         <span className="footer-separator" aria-hidden="true">|</span>
-        <Link href={`/${genre}/archive`} className="footer-link">
-          <XText size="xs" semantic="secondary">
-            Archive
-          </XText>
-        </Link>
+        <ArchivePrompt variant="pill" ctaLabel="Archive" badge="New" href={`/${genre}/archive`} />
         <span className="footer-separator" aria-hidden="true">|</span>
         <Link href="/how-to-play" className="footer-link">
           <XText size="xs" semantic="secondary">
