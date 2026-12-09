@@ -4,6 +4,7 @@ import { useSite } from "../../providers/useSite";
 import { Stats } from "../molecules/Stats";
 import { GameResultDisplay } from "../molecules/GameResultDisplay";
 import { CountdownTimer } from "../molecules/CountdownTimer";
+import { ArchivePrompt } from "../molecules/ArchivePrompt";
 import { buildShareUrl, generateShareText, shareResults } from "../../utils/shareResults";
 import { ShareIcon } from "../atoms/ShareIcon";
 import { isValidGenre } from "../../config/seoConfig";
@@ -102,6 +103,19 @@ export function ResultsPanel({
           <CountdownTimer />
         )}
       </div>
+
+      {mode === "daily" && (
+        <ArchivePrompt
+          variant="card"
+          message={
+            gameStatus === "won"
+              ? "Nice. 300+ older puzzles to play."
+              : "Tough one. 300+ older puzzles, streak stays safe."
+          }
+          ctaLabel="Open archive"
+          href={`/${genre}/archive`}
+        />
+      )}
 
       <div className="results-panel__links">
         {onViewPuzzle && (

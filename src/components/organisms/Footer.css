@@ -16,13 +16,15 @@
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: var(--xclues-spacing-2);
+  /* Tight gap keeps all links on one row at 375px phone width. */
+  gap: var(--xclues-spacing-1);
 }
 
 /* Ensure footer links meet minimum touch target */
-.footer a {
+.footer-link {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   min-height: 44px;
   /* padding: var(--xclues-spacing-1) var(--xclues-spacing-2); */
   border-radius: var(--xclues-border-radius-xs);
@@ -31,7 +33,7 @@
   color: inherit;
 }
 
-.footer a:hover {
+.footer-link:hover {
   background: var(--xclues-primary-6);
 }
 
@@ -41,7 +43,7 @@
     padding: var(--xclues-spacing-1) var(--xclues-spacing-4);
   }
 
-  .footer a {
+  .footer-link {
     min-height: unset;
   }
 }

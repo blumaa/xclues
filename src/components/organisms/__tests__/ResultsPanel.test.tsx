@@ -112,4 +112,21 @@ describe('ResultsPanel', () => {
     const { container } = render(<ResultsPanel {...defaultProps} />);
     expect(container.querySelector('.results-panel__desktop-only')).toBeNull();
   });
+
+  it('daily win: points to the archive with the win copy', () => {
+    render(<ResultsPanel {...defaultProps} />);
+    expect(screen.getByText('Nice. 300+ older puzzles to play.')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Open archive' })).toHaveAttribute('href', '/films/archive');
+  });
+
+  it('daily loss: points to the archive with the streak-safe copy', () => {
+    render(<ResultsPanel {...defaultProps} gameStatus="lost" mistakes={4} />);
+    expect(screen.getByText('Tough one. 300+ older puzzles, streak stays safe.')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Open archive' })).toHaveAttribute('href', '/films/archive');
+  });
+
+  it('archive play: no archive prompt (already in the archive)', () => {
+    render(<ResultsPanel {...defaultProps} mode="archive" />);
+    expect(screen.queryByRole('link', { name: 'Open archive' })).toBeNull();
+  });
 });

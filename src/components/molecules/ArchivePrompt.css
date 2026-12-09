@@ -1,0 +1,65 @@
+.archive-prompt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--xclues-spacing-2);
+  font-size: var(--xclues-font-size-sm);
+  color: var(--xclues-text-secondary);
+  text-align: center;
+}
+
+.archive-prompt__cta {
+  color: var(--xclues-primary);
+  font-weight: var(--xclues-font-weight-semibold);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--xclues-spacing-1);
+}
+
+.archive-prompt__cta:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* A: box on the results screen */
+.archive-prompt--card {
+  flex-wrap: wrap;
+  padding: var(--xclues-spacing-2) var(--xclues-spacing-3);
+  background: var(--xclues-primary-6);
+  border: 1px solid var(--xclues-primary-20);
+  border-radius: var(--xclues-border-radius-sm);
+  color: var(--xclues-text-primary);
+}
+
+.archive-prompt--card .archive-prompt__cta {
+  padding: var(--xclues-spacing-1) var(--xclues-spacing-3);
+  background: var(--xclues-btn-primary-bg);
+  color: var(--xclues-btn-primary-text, var(--xclues-card-selected-text));
+  border-radius: var(--xclues-radius-pill);
+}
+
+.archive-prompt--card .archive-prompt__cta:hover {
+  background: var(--xclues-btn-primary-hover);
+  text-decoration: none;
+}
+
+/* C: footer link with a badge */
+.archive-prompt--pill .archive-prompt__cta-face {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--xclues-spacing-1);
+  padding: 2px 6px;
+  border: 1px solid var(--xclues-primary-20);
+  border-radius: var(--xclues-radius-pill);
+  font-size: var(--xclues-font-size-xs);
+}
+
+.archive-prompt__badge {
+  padding: 0 5px;
+  background: var(--xclues-primary);
+  color: var(--xclues-card-selected-text);
+  border-radius: var(--xclues-radius-pill);
+  font-size: 10px;
+  line-height: 16px;
+}
