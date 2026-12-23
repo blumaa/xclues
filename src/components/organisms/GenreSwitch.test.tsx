@@ -3,6 +3,9 @@ import { render, screen } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
 import { GenreSwitch } from './GenreSwitch';
 import { getAppStore, resetAppStore } from '../../store/appStore';
+import { trackConversion } from '../../services/analytics/conversions';
+
+vi.mock('../../services/analytics/conversions', () => ({ trackConversion: vi.fn() }));
 
 const pushMock = vi.fn();
 let pathname = '/films';
@@ -126,5 +129,26 @@ describe('GenreSwitch', () => {
     expect(replaceStateSpy).toHaveBeenCalledWith(null, '', '/music');
     expect(pushMock).not.toHaveBeenCalled();
     replaceStateSpy.mockRestore();
+  });
+
+  describe('conversion tracking', () => {
+    it('records genre_selected when a different genre is tapped', async () => {
+      render(<GenreSwitch />);
+      await userEvent.setup().click(screen.getByRole('tab', { name: 'Music' }));
+      expect(trackConversion).toHaveBeenCalledWith('genre_selected', { genre: 'music' });
+    });
+
+    it('records nothing when the active genre is re-tapped on the game home', async () => {
+      render(<GenreSwitch />);
+      await userEvent.setup().click(screen.getByRole('tab', { name: 'Films' }));
+      expect(trackConversion).not.toHaveBeenCalled();
+    });
+
+    it('records genre_selected off the game home too', async () => {
+      pathname = '/books/archive/2026-10-01';
+      render(<GenreSwitch />);
+      await userEvent.setup().click(screen.getByRole('tab', { name: 'Music' }));
+      expect(trackConversion).toHaveBeenCalledWith('genre_selected', { genre: 'music' });
+    });
   });
 });

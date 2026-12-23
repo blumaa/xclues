@@ -3,11 +3,23 @@
 import Link from "next/link";
 import { useSite } from "../providers/useSite";
 import { XText, XHeading } from "../components/atoms";
+import {
+  isTrackingEnabled,
+  trackingIds,
+  type TrackingIds,
+} from "../config/thirdPartyTracking";
 import "./PrivacyPage.css";
 
-export function PrivacyPage() {
+function trackerNames({ metaPixelId, gaMeasurementId }: TrackingIds): string {
+  return [metaPixelId && "Meta Pixel", gaMeasurementId && "Google Analytics"]
+    .filter(Boolean)
+    .join(" and ");
+}
+
+export function PrivacyPage({ tracking = trackingIds }: { tracking?: TrackingIds }) {
   const context = useSite();
   const siteName = context?.siteName || "xClues";
+  const thirdParty = isTrackingEnabled(tracking);
 
   return (
     <div className="privacy-page">
@@ -52,8 +64,10 @@ export function PrivacyPage() {
         </div>
         <ul className="privacy-list">
           <li><XText size="sm">Your name or email (unless you contact us or sign up)</XText></li>
-          <li><XText size="sm">Your location</XText></li>
-          <li><XText size="sm">Device fingerprints or tracking identifiers</XText></li>
+          {!thirdParty && <li><XText size="sm">Your location</XText></li>}
+          {!thirdParty && (
+            <li><XText size="sm">Device fingerprints or tracking identifiers</XText></li>
+          )}
           <li><XText size="sm">Any information you don't voluntarily provide</XText></li>
         </ul>
 
@@ -73,8 +87,26 @@ export function PrivacyPage() {
           </XText>
         </div>
         <XText size="sm">
-          Events are stored in our own Supabase database. We do not share this data with third-party analytics services.
+          Game events are stored in our own Supabase database.
+          {!thirdParty && " We do not share this data with third-party analytics services."}
         </XText>
+
+        {thirdParty && (
+          <>
+            <div className="privacy-section-heading">
+              <XText size="md" weight="semibold">
+                Third-Party Analytics
+              </XText>
+            </div>
+            <XText size="sm">
+              We use {trackerNames(tracking)} to measure visits and how well our ads work. These
+              services set cookies and receive your IP address, browser details, and the pages you
+              visit, and may use that to estimate your general location. Their own privacy policies
+              apply to that data. You can block them with your browser&apos;s tracking protection or
+              an ad blocker; the game works the same without them.
+            </XText>
+          </>
+        )}
 
         <div className="privacy-section-heading">
           <XText size="md" weight="semibold">

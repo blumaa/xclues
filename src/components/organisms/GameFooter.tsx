@@ -6,6 +6,7 @@ import { HowToPlayBanner } from "../molecules/HowToPlayBanner";
 import { MistakesIndicator } from "../molecules/MistakesIndicator";
 import { boardKey, useGameStore } from "../../store/gameStore";
 import { useToast } from "../../providers/useToast";
+import { trackConversion } from "../../services/analytics/conversions";
 
 const MAX_MISTAKES = 4;
 const MAX_SELECTIONS = 4;
@@ -25,6 +26,11 @@ export function GameFooter({ genre, puzzleDate }: { genre: string; puzzleDate: s
   const deselectAll = useGameStore(key, (s) => s.deselectAll);
   const { showInfo } = useToast();
 
+  const handleSubmit = () => {
+    trackConversion("guess_submitted", { genre });
+    submitGuess();
+  };
+
   useEffect(() => {
     if (notification) showInfo(notification);
   }, [notification, showInfo]);
@@ -33,7 +39,7 @@ export function GameFooter({ genre, puzzleDate }: { genre: string; puzzleDate: s
     <div className={`game-footer${gameStatus === "playing" ? "" : " game-footer--hidden"}`}>
       <MistakesIndicator mistakes={mistakes} maxMistakes={MAX_MISTAKES} />
       <GameControls
-        onSubmit={submitGuess}
+        onSubmit={handleSubmit}
         onShuffle={shuffleItems}
         onDeselect={deselectAll}
         hasSelection={selectedItemIds.length > 0}
