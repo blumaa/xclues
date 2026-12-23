@@ -2,6 +2,7 @@ import { useEffect, useRef, useCallback } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useAppStore } from "../../store/appStore";
 import { isValidGenre, type Genre } from "../../config/seoConfig";
+import { trackConversion } from "../../services/analytics/conversions";
 import "./GenreSwitch.css";
 
 const GENRE_OPTIONS: { genre: Genre; label: string }[] = [
@@ -28,11 +29,13 @@ export function GenreSwitch() {
   const handleClick = (genre: Genre) => {
     // Elsewhere (archive, how-to-play) the switch takes you to today's game.
     if (!isGameHome(pathname)) {
+      trackConversion("genre_selected", { genre });
       setActiveGenre(genre);
       router.push(`/${genre}`);
       return;
     }
     if (genre === activeGenre) return;
+    trackConversion("genre_selected", { genre });
     // On the game home all boards are mounted: swap in place, no navigation.
     setActiveGenre(genre);
     window.history.replaceState(null, "", `/${genre}`);

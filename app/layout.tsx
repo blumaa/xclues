@@ -4,6 +4,8 @@ import { Providers } from "./providers";
 import { Header } from "./header";
 import { Footer } from "../src/components/organisms/Footer";
 import { AttributionCapture } from "../src/components/AttributionCapture";
+import { ThirdPartyTracking } from "../src/components/ThirdPartyTracking";
+import { trackingIds } from "../src/config/thirdPartyTracking";
 import { AppSplash } from "../src/components/AppSplash";
 import { getThemeInitScript } from "../src/utils/themeScript";
 import "../src/index.css";
@@ -76,6 +78,7 @@ export default function RootLayout({
           </div>
         </Providers>
         <Analytics />
+        <ThirdPartyTracking ids={trackingIds} />
       </body>
     </html>
   );
